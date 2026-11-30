@@ -1,11 +1,12 @@
 ---
 name: commit-batch-feature
 description: >-
-  Inspect uncommitted work, split it into logical atomic Conventional Commit
-  batches, preview them, then commit and push after confirmation. Scans for
-  secrets/junk first, avoids unsafe main/master pushes, and handles upstream
-  setup. Use when the user asks to batch commits, split changes into feature
-  commits, commit-and-push cleanly, or organize a messy working tree.
+  Inspect uncommitted work, split it into logical atomic commits per
+  Conventional Commits 1.0.0 (https://www.conventionalcommits.org/en/v1.0.0/),
+  preview them, then commit and push after confirmation. Scans for secrets/junk
+  first, avoids unsafe main/master pushes, and handles upstream setup. Use when
+  the user asks to batch commits, split changes into feature commits,
+  commit-and-push cleanly, or organize a messy working tree.
 disable-model-invocation: true
 ---
 
@@ -102,18 +103,38 @@ Split the remaining changes into **atomic batches** — one feature, fix, or con
 
 ## 4. Conventional Commit messages
 
-For each batch, draft:
+Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Structure every message as:
 
 ```
-<type>(<scope>): <imperative summary>
+<type>[optional scope][optional !]: <description>
+
+[optional body]
+
+[optional footer(s)]
 ```
 
-- Subject ≤ **72** characters; imperative mood (`add`, `fix`, `remove` — not `added`).
-- `scope` optional but preferred when clear (`auth`, `cart`, `ci`).
-- Common types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`, `build`, `ci`.
-- Body: concise bullets for **what** and **why** (not a file dump). Match the repo’s recent style when it differs slightly.
+### Spec rules (required)
 
-Example:
+- Prefix with a **type** (noun), then optional **scope** in parentheses, optional **`!`**, then **`: `** and a **description**.
+- Use **`feat`** for a new feature; **`fix`** for a bug fix.
+- **Scope** (optional): a noun for the area of the codebase, e.g. `feat(parser):`.
+- **Description**: short summary immediately after `: `; prefer imperative, ≤ **72** chars on the subject line.
+- **Body** (optional): MUST start one blank line after the description; free-form paragraphs OK. Prefer concise bullets for *what* and *why*.
+- **Footers** (optional): one blank line after the body. Each footer is `Token: value` or `Token #value` (git-trailer style). Tokens use `-` instead of spaces (e.g. `Reviewed-by`, `Refs`), except **`BREAKING CHANGE`** (uppercase; `BREAKING-CHANGE` is synonymous).
+- **Breaking changes**: mark with `!` before `:` (e.g. `feat(api)!: …`) and/or a `BREAKING CHANGE: <description>` footer. A breaking change MAY appear on any type (`feat`, `fix`, `chore`, …).
+- Types other than `feat` / `fix` are allowed. Prefer the common set: `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test` (and `revert` when reverting). Prefer **lowercase** types for consistency.
+- If a change fits more than one type, **split into multiple commits** (same as logical grouping).
+- Match the repo’s recent type vocabulary when it already follows the spec.
+
+### SemVer mapping (when relevant)
+
+| Commit signal | Typical SemVer |
+|---------------|----------------|
+| `fix` | PATCH |
+| `feat` | MINOR |
+| `BREAKING CHANGE` or `!` | MAJOR |
+
+### Examples
 
 ```
 feat(checkout): add guest cart merge on login
@@ -121,6 +142,26 @@ feat(checkout): add guest cart merge on login
 - Merge anonymous cart lines into the user cart after auth
 - Prefer server quantity when the same SKU exists on both sides
 - Cover conflict cases with unit tests
+```
+
+```
+feat(api)!: remove legacy v1 cart endpoint
+
+BREAKING CHANGE: clients must call /v2/cart; /v1/cart returns 410
+```
+
+```
+fix: prevent racing of requests
+
+Introduce a request id and dismiss stale responses.
+
+Refs: #123
+```
+
+```
+revert: undo guest cart merge on login
+
+Refs: 918cb15
 ```
 
 Always pass the message via HEREDOC:
