@@ -1,0 +1,11 @@
+{
+  "name": "webskills",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Agent skills for web work",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/levasi/webskills"
+  },
+  "license": "MIT"
+}
