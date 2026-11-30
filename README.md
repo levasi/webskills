@@ -32,6 +32,7 @@ npx skills update
 |-------|--------|---------|
 | [`cleanup-code-audit`](./skills/cleanup-code-audit/SKILL.md) | `/cleanup-code-audit` | Dead code, unused exports, duplication, and high-value refactors — report-only by default |
 | [`commit-batch-feature`](./skills/commit-batch-feature/SKILL.md) | `/commit-batch-feature` | Split uncommitted work into atomic [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) batches, preview, then commit/push safely |
+| [`design-ux-audit`](./skills/design-ux-audit/SKILL.md) | `/design-ux-audit` | Design Standards & UX Auditor — WCAG, HIG/Material, Nielsen, Gestalt, ISO 9241 |
 
 ## Layout
 
