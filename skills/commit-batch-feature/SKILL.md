@@ -190,9 +190,30 @@ Preview must include:
    - Commit subject + full body
    - Files (and note any partial-file limitation)
 4. Push plan: remote, upstream existence, pull/rebase need
-5. Explicit ask: confirm all batches, or which subset / edits to messages
 
-Do not start committing in the same turn as the first preview unless auto-mode was requested.
+### Confirmation (clickable)
+
+After the Markdown preview in the **same turn**, confirm with **`AskQuestion`** when that tool is available. Do **not** make a typed `Reply yes / all…` line the primary CTA when `AskQuestion` works.
+
+- Prompt (short): `Proceed with these commit batches?`
+- Single-select only; one `AskQuestion` per message
+- Map answers: `Commit all` ≡ yes/all; `Commit all and push` ≡ yes and push; `Something else (I will type it)` ≡ subset, message edits, or cancel (user types next)
+
+**When push was not requested:**
+
+1. `Commit all` (recommended)
+2. `Commit all and push`
+3. `Something else (I will type it)`
+
+**When push is already in the plan** (user asked to push, but not `auto-commit and push`):
+
+1. `Commit all and push` (recommended)
+2. `Commit all (no push)`
+3. `Something else (I will type it)`
+
+If `AskQuestion` is **unavailable**, fall back to one short prose line asking for `yes` / `all`, `yes and push`, a subset, or message edits.
+
+Still **wait** for the answer before any `git commit` / `git push`. Do not start committing in the same turn as the first preview unless auto-mode was requested.
 
 ## 6. Execute commits
 
@@ -225,7 +246,7 @@ Batch commit progress:
 - [ ] Inspect status/diff/log/branch
 - [ ] Secret & junk gate (exclude + redact warnings)
 - [ ] Propose logical batches + messages
-- [ ] Dry-run preview → user confirmation (or auto mode)
+- [ ] Dry-run preview → AskQuestion confirm (or prose fallback / auto mode)
 - [ ] Commit batches sequentially
 - [ ] Push safely (if requested)
 - [ ] Final status
@@ -244,4 +265,4 @@ Batch commit progress:
 
 ## 10. Tone
 
-Be direct in the preview: clear batch titles, file lists, and redacted warnings. Prefer a plan the user can approve in one message (`yes`, `all`, or `1 and 3 only`).
+Be direct in the preview: clear batch titles, file lists, and redacted warnings. Prefer **AskQuestion** clickable buttons for confirmation. Accept typed replies (`yes`, `all`, `yes and push`, `1 and 3 only`, message edits) as equivalent if the user types instead of clicking.
