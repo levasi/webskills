@@ -20,10 +20,26 @@ Install specific skills only:
 npx skills add levasi/webskills --skill <skill-name>
 ```
 
-Update later with:
+Install every skill in this repo:
 
 ```bash
-npx skills update
+npx skills add levasi/webskills --all
+```
+
+### Update vs new skills
+
+`npx skills update` only **refreshes skills already in your lock file**. It does **not** discover skills added to this repo after your original install ([skills#591](https://github.com/vercel-labs/skills/issues/591)).
+
+| Goal | Command |
+|------|---------|
+| Refresh skills you already installed | `npx skills update` |
+| Add a skill that is new in this repo | `npx skills add levasi/webskills --skill <skill-name>` |
+| Install / re-sync all skills from this repo | `npx skills add levasi/webskills --all` |
+
+Example — after `design-ux-audit` was published, existing consumers still need:
+
+```bash
+npx skills add levasi/webskills --skill design-ux-audit
 ```
 
 ## Skills
@@ -49,4 +65,4 @@ Each skill is a directory with a `SKILL.md` (YAML frontmatter + instructions). C
 1. Create `skills/<skill-name>/SKILL.md` (and mirror under `.cursor/skills/<skill-name>/` if you want it active in this repo)
 2. Set frontmatter `name` (must match the directory) and `description`
 3. Write the agent instructions in the body
-4. Push — consumers pick it up with `npx skills add` / `update`
+4. Push — consumers must **add** the new skill (`npx skills add levasi/webskills --skill <skill-name>` or `--all`). `npx skills update` alone will not install it
