@@ -2,10 +2,10 @@
 name: agency-run
 description: >-
   Digital product agency orchestrator. Interviews the brief, proposes a
-  PM → Designer → Engineer → QA lane, emits the initial agency handoff, and
-  tells the user which role skill to invoke next. Use when the user wants an
-  agency-style workflow, multi-role delivery, /agency-run, or to staff a
-  feature from brief to ship.
+  Creative Director → PM → Designer → Engineer → QA lane, emits the initial
+  agency handoff, and tells the user which role skill to invoke next. Use when
+  the user wants an agency-style workflow, multi-role delivery, /agency-run, or
+  to staff a feature from brief to ship.
 disable-model-invocation: true
 ---
 
@@ -21,10 +21,11 @@ Read the handoff format in [handoff.md](handoff.md) before emitting any handoff.
 
 | Order | Skill | Job |
 |-------|-------|-----|
-| 1 | `/agency-pm` | Brief, scope, priorities, acceptance criteria |
-| 2 | `/agency-designer` | Flows, UX/UI direction, design notes |
-| 3 | `/agency-engineer` | Implement against the handoff |
-| 4 | `/agency-qa` | Verify acceptance criteria; file issues |
+| 1 | `/agency-creative-director` | Creative direction, big idea, tone; market cues inform judgment |
+| 2 | `/agency-pm` | Brief, scope, priorities, acceptance criteria |
+| 3 | `/agency-designer` | Flows, UX/UI direction, design notes |
+| 4 | `/agency-engineer` | Implement against the handoff |
+| 5 | `/agency-qa` | Verify acceptance criteria; file issues |
 
 Optional specialists (not the default lane): `/design-ux-audit`, `/cleanup-code-audit`, `/commit-batch-feature`.
 
@@ -35,8 +36,8 @@ Agency run:
 - [ ] Intake brief (ask only what is missing)
 - [ ] Confirm goal, constraints, mode (report-only vs implement)
 - [ ] Propose lane + skips (with reasons)
-- [ ] Emit initial Agency handoff → usually To: agency-pm
-- [ ] Tell user the exact next invoke (e.g. /agency-pm)
+- [ ] Emit initial Agency handoff → usually To: agency-creative-director
+- [ ] Tell user the exact next invoke (e.g. /agency-creative-director)
 - [ ] On re-entry: read latest handoff, update status, recommend next
 ```
 
@@ -54,8 +55,9 @@ If the user already pasted a full brief, do not re-interview — staff and hand 
 
 ### Lane rules
 
-- Default order: **PM → Designer → Engineer → QA**
-- Skip a role only when the user already supplied that role’s outputs (e.g. skip Designer if hi-fi specs exist)
+- Default order: **Creative Director → PM → Designer → Engineer → QA**
+- Skip Creative Director only when creative direction is already locked
+- Skip a later role only when the user already supplied that role’s outputs (e.g. skip Designer if hi-fi specs exist)
 - Never invent a skip to “save steps” on ambiguous work
 - After QA fails, recommend Engineer (or Designer) with a new handoff — do not silently re-implement here
 

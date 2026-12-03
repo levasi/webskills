@@ -7,8 +7,8 @@ Every agency role ends a turn (or a phase) by emitting this Markdown block so th
 
 | Field | Value |
 |-------|-------|
-| From | agency-pm \| agency-designer \| agency-engineer \| agency-qa \| agency-run |
-| To | agency-pm \| agency-designer \| agency-engineer \| agency-qa \| user |
+| From | agency-creative-director \| agency-pm \| agency-designer \| agency-engineer \| agency-qa \| agency-run |
+| To | agency-creative-director \| agency-pm \| agency-designer \| agency-engineer \| agency-qa \| user |
 | Goal | One sentence outcome |
 | Mode | report-only \| implement |
 
@@ -28,7 +28,7 @@ Every agency role ends a turn (or a phase) by emitting this Markdown block so th
 - [ ] …
 
 ### Recommended next
-- Skill to invoke (e.g. `/agency-designer`) and why
+- Skill to invoke (e.g. `/agency-pm`) and why
 ```
 
 ## Rules
