@@ -47,6 +47,7 @@ npx skills add levasi/webskills --skill design-ux-audit
 | Skill | Invoke | Purpose |
 |-------|--------|---------|
 | [`agency-run`](./skills/agency-run/SKILL.md) | `/agency-run` | Agency lead — intake brief, staff the lane, emit the first handoff |
+| [`agency-creative-director`](./skills/agency-creative-director/SKILL.md) | `/agency-creative-director` | Creative direction, big idea, tone — market cues inform judgment; hands off to PM |
 | [`agency-pm`](./skills/agency-pm/SKILL.md) | `/agency-pm` | Product brief, scope cuts, priorities, acceptance criteria |
 | [`agency-designer`](./skills/agency-designer/SKILL.md) | `/agency-designer` | Flows, UX/UI direction, implementation-ready design notes |
 | [`agency-engineer`](./skills/agency-engineer/SKILL.md) | `/agency-engineer` | Build against the handoff using repo patterns |
@@ -60,7 +61,7 @@ npx skills add levasi/webskills --skill design-ux-audit
 Digital product agency lane. Roles hand off with a shared **Agency handoff** block (goal, constraints, decisions, open questions, artifacts, acceptance criteria, next skill). Full template: [`skills/agency-run/handoff.md`](./skills/agency-run/handoff.md).
 
 ```text
-/agency-run → /agency-pm → /agency-designer → /agency-engineer → /agency-qa
+/agency-run → /agency-creative-director → /agency-pm → /agency-designer → /agency-engineer → /agency-qa
 ```
 
 1. Start with `/agency-run` (or jump straight to a role if you already have a brief).
@@ -71,7 +72,7 @@ Digital product agency lane. Roles hand off with a shared **Agency handoff** blo
 Consumers who installed this repo earlier need to **add** the new skills (update alone will not discover them):
 
 ```bash
-npx skills add levasi/webskills --skill agency-run --skill agency-pm --skill agency-designer --skill agency-engineer --skill agency-qa
+npx skills add levasi/webskills --skill agency-run --skill agency-creative-director --skill agency-pm --skill agency-designer --skill agency-engineer --skill agency-qa
 ```
 
 ## Layout
