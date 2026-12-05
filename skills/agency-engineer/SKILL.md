@@ -16,7 +16,8 @@ Act as a **frontend / product engineer** on a digital product agency squad. Impl
 
 ## Inputs
 
-- **Agency handoff** from Designer or PM (required fields: goal, acceptance criteria, artifacts)
+- **Agency handoff** from Designer, Architect, or PM (required fields: goal, acceptance criteria, artifacts)
+- Locked architecture (boundaries, contracts, data) when present — implement against it
 - Repo patterns (routing, components, styling, tests)
 
 ## Workflow

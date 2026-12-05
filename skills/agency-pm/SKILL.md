@@ -40,8 +40,9 @@ PM progress:
 2. Every P0 item needs at least one acceptance criterion.
 3. Call out assumptions explicitly; convert blockers into **Open questions**.
 4. If a creative-director handoff exists, scope *within* that direction; escalate open creative questions rather than inventing a new big idea.
-5. If design already exists, skip recommending Designer and hand off to Engineer with artifacts listed.
-6. If the ask is “fix a bug”, prefer a short brief → Engineer → QA (note the skip).
+5. Default next role is `/agency-designer`. Use `/agency-engineer` when UI/UX is already decided.
+6. Recommend `/agency-architect` **only when needed** — new/unclear boundaries, data model, APIs, or auth contracts; otherwise do not insert Architect into the lane.
+7. If the ask is “fix a bug”, prefer a short brief → Engineer → QA (note the skip).
 
 ## Deliverable
 
@@ -64,7 +65,7 @@ Then end with an **Agency handoff** (same shape as below).
 | Field | Value |
 |-------|-------|
 | From | agency-pm |
-| To | agency-designer \| agency-engineer \| agency-qa \| user |
+| To | agency-designer \| agency-architect \| agency-engineer \| agency-qa \| user |
 | Goal | |
 | Mode | report-only \| implement |
 
@@ -76,4 +77,4 @@ Then end with an **Agency handoff** (same shape as below).
 ### Recommended next
 ```
 
-Default **To**: `agency-designer`. Use `agency-engineer` when UI/UX is already decided.
+Default **To**: `agency-designer`. Use `agency-architect` only when system shape is still undecided; `agency-engineer` when UI/UX (and tech shape, if relevant) are already decided.

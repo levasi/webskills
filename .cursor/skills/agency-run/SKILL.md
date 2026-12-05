@@ -27,7 +27,7 @@ Read the handoff format in [handoff.md](handoff.md) before emitting any handoff.
 | 4 | `/agency-engineer` | Implement against the handoff |
 | 5 | `/agency-qa` | Verify acceptance criteria; file issues |
 
-Optional specialists (not the default lane): `/design-ux-audit`, `/cleanup-code-audit`, `/commit-batch-feature`.
+Optional specialists (not the default lane): `/agency-architect`, `/design-ux-audit`, `/cleanup-code-audit`, `/commit-batch-feature`.
 
 ## Workflow
 
@@ -57,9 +57,21 @@ If the user already pasted a full brief, do not re-interview — staff and hand 
 
 - Default order: **Creative Director → PM → Designer → Engineer → QA**
 - Skip Creative Director only when creative direction is already locked
+- **Do not** insert `/agency-architect` by default. Add it only when needed (see below)
 - Skip a later role only when the user already supplied that role’s outputs (e.g. skip Designer if hi-fi specs exist)
 - Never invent a skip to “save steps” on ambiguous work
 - After QA fails, recommend Engineer (or Designer) with a new handoff — do not silently re-implement here
+
+### When to invoke Architect
+
+Staff `/agency-architect` **only if** at least one is true:
+
+- New or unclear module/service boundaries
+- New data model / schema decisions for P0
+- New API or auth/session contracts Engineer would otherwise invent
+- Greenfield or cross-cutting system change (not a local UI/copy/bug fix)
+
+Otherwise skip Architect and keep the default lane. Prefer a one-line note in the handoff (“Architect skipped — stack and contracts already locked”) when you considered it.
 
 ### Re-entry
 
