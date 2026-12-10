@@ -12,6 +12,7 @@ Target a specific agent:
 
 ```bash
 npx skills add levasi/webskills -a cursor
+npx skills add levasi/webskills -a claude-code
 ```
 
 Install specific skills only:
