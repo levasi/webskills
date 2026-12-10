@@ -13,6 +13,7 @@ Target a specific agent:
 ```bash
 npx skills add levasi/webskills -a cursor
 npx skills add levasi/webskills -a claude-code
+npx skills add levasi/webskills -a codex
 ```
 
 Install specific skills only:
@@ -56,7 +57,7 @@ npx skills add levasi/webskills --skill design-ux-audit
 | [`cleanup-code-audit`](./skills/cleanup-code-audit/SKILL.md) | `/cleanup-code-audit` | Dead code, unused exports, duplication, and high-value refactors — report-only by default |
 | [`commit-batch-feature`](./skills/commit-batch-feature/SKILL.md) | `/commit-batch-feature` | Split uncommitted work into atomic [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) batches, preview, then commit/push safely |
 | [`design-ux-audit`](./skills/design-ux-audit/SKILL.md) | `/design-ux-audit` | Design Standards & UX Auditor — WCAG, HIG/Material, Nielsen, Gestalt, ISO 9241 |
-| [`styling-rules`](./skills/styling-rules/SKILL.md) | auto | Class naming and styling rules — no BEM, no inline Tailwind utility classes |
+| [`styling-rules`](./skills/styling-rules/SKILL.md) | auto | Class naming and styling rules — no BEM, no inline Tailwind utility classes, full class names in CSS/SCSS |
 
 ### Agency roles
 
