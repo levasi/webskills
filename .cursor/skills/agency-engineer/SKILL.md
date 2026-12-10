@@ -40,6 +40,8 @@ Engineer progress:
 3. If design and code conflict, prefer **Decisions locked** in the handoff; otherwise ask once.
 4. Prefer small, reviewable changes; leave commit/push to `/commit-batch-feature` unless the user asked you to commit here.
 5. Document known gaps for QA (unimplemented P1, flaky paths, env needs).
+6. Do not use BEM class naming (`block__element--modifier`). Follow the repo's existing naming convention; if none exists, use short, descriptive, hyphenated class names.
+7. Never use inline Tailwind utility classes.
 
 ## Deliverable
 
