@@ -3,7 +3,7 @@ name: commit-batch-feature
 description: >-
   Inspect uncommitted work, split it into logical atomic commits per
   Conventional Commits 1.0.0 (https://www.conventionalcommits.org/en/v1.0.0/),
-  preview them, then commit and push after confirmation. Scans for secrets/junk
+  preview them, then commit and push after confirmation (or right away on `cp`). Scans for secrets/junk
   first, avoids unsafe main/master pushes, and handles upstream setup. Use when
   the user asks to batch commits, split changes into feature commits,
   commit-and-push cleanly, or organize a messy working tree.
@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 # Commit batch feature
 
-Turn a messy working tree into several small, reviewable commits — then push safely. **Preview first; mutate only after confirmation** (unless the user explicitly said `auto-commit and push`).
+Turn a messy working tree into several small, reviewable commits — then push safely. **Preview first; mutate only after confirmation** (unless the user explicitly said `cp` or `auto-commit and push`).
 
 ## Non-negotiables
 
@@ -180,7 +180,7 @@ EOF
 
 ## 5. Dry-run preview (required)
 
-Before any `git commit` / `git push`, show a preview and **wait** (unless the user already said `auto-commit and push`).
+Before any `git commit` / `git push`, show a preview and **wait** (unless the user already said `cp` or `auto-commit and push`).
 
 Preview must include:
 
@@ -205,7 +205,7 @@ After the Markdown preview in the **same turn**, confirm with **`AskQuestion`** 
 2. `Commit all and push`
 3. `Something else (I will type it)`
 
-**When push is already in the plan** (user asked to push, but not `auto-commit and push`):
+**When push is already in the plan** (user asked to push, but not `cp` or `auto-commit and push`):
 
 1. `Commit all and push` (recommended)
 2. `Commit all (no push)`
@@ -228,7 +228,7 @@ For each batch, in order:
 
 ## 7. Safe push
 
-Only push when the user asked to push, or said `auto-commit and push`.
+Only push when the user asked to push, or said `cp` or `auto-commit and push`.
 
 1. Re-read branch: warn again if pushing to `main` / `master` without explicit OK.
 2. If upstream exists and local is **behind**: `git pull --rebase` (or the repo’s standard sync). If rebase conflicts, stop, report, and do not push.
