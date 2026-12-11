@@ -37,6 +37,7 @@ npx skills add levasi/webskills --all
 | Refresh skills you already installed | `npx skills update` |
 | Add a skill that is new in this repo | `npx skills add levasi/webskills --skill <skill-name>` |
 | Install / re-sync all skills from this repo | `npx skills add levasi/webskills --all` |
+| Let your agent do both (after installing `webskills-update`) | `/webskills-update` |
 
 Example — after `design-ux-audit` was published, existing consumers still need:
 
@@ -59,6 +60,7 @@ npx skills add levasi/webskills --skill design-ux-audit
 | [`design-ux-audit`](./skills/design-ux-audit/SKILL.md) | `/design-ux-audit` | Design Standards & UX Auditor — WCAG, HIG/Material, Nielsen, Gestalt, ISO 9241 |
 | [`styling-rules`](./skills/styling-rules/SKILL.md) | auto | Class naming and styling rules — no BEM, no inline Tailwind utility classes, full class names in CSS/SCSS, zero-runtime CSS Modules setup for Next.js |
 | [`nextjs-standards`](./skills/nextjs-standards/SKILL.md) | auto | Next.js App Router standards — structure, Server vs Client Components, test placement (Vitest + RTL + Playwright); used by the agency engineer, architect and QA; complements Vercel's `nextjs` skill for API depth |
+| [`webskills-update`](./skills/webskills-update/SKILL.md) | `/webskills-update` | Refresh installed webskills and offer skills added to the repo since your install |
 
 ### Agency roles
 
