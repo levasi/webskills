@@ -23,6 +23,7 @@ Applies when the repo depends on `next` (check `package.json`). If the repo alre
 8. In Next.js 15+, `params`, `searchParams`, `cookies()` and `headers()` are async; await them.
 9. Pass only serializable props from Server to Client Components: no functions (except Server Actions) and no class instances.
 10. Match the repo's installed Next.js version; check its docs before using version-specific APIs.
+11. In new apps, Google sign-in opens in a popup, not a full-page redirect (e.g. Firebase `signInWithPopup`, Google Identity Services `ux_mode: "popup"`; with Auth.js, open the sign-in route in a popup window and close it on callback). Open the popup straight from the click handler so browsers don't block it, and fall back to redirect only when the popup is blocked. Existing apps keep their current flow unless asked to change it.
 
 ## References
 
