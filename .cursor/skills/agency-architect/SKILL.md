@@ -46,6 +46,7 @@ Architect progress:
 5. If product scope is unclear, hand back to `/agency-pm` — do not invent features.
 6. Skip deep UI layout; leave flows and visual direction to `/agency-designer`.
 7. Call out risks, migration needs, and “do not change” zones explicitly.
+8. For Next.js repos, shape boundaries per `/nextjs-standards`: route segments and layouts, Server vs Client Components, Server Actions vs route handlers, and where tests live.
 
 ## Deliverable
 

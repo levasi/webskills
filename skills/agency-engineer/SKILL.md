@@ -28,6 +28,7 @@ Engineer progress:
 - [ ] Skim relevant repo patterns / existing components
 - [ ] Plan file-level changes (short)
 - [ ] Implement the thinnest slice that satisfies P0 criteria
+- [ ] Add or update tests for P0 criteria (Next.js: see `nextjs-standards` testing.md)
 - [ ] Run available checks (lint/test/typecheck) that fit the repo
 - [ ] Note deviations from the design brief
 - [ ] Emit Agency handoff → agency-qa
@@ -42,6 +43,7 @@ Engineer progress:
 5. Document known gaps for QA (unimplemented P1, flaky paths, env needs).
 6. Do not use BEM class naming (`block__element--modifier`). Follow the repo's existing naming convention; if none exists, use short, descriptive, hyphenated class names.
 7. Never use inline Tailwind utility classes.
+8. If the repo uses Next.js, follow `/nextjs-standards` (structure, Server vs Client Components, test placement) and `styling-rules` (CSS Modules setup).
 
 ## Deliverable
 

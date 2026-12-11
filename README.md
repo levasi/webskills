@@ -58,6 +58,7 @@ npx skills add levasi/webskills --skill design-ux-audit
 | [`commit-batch-feature`](./skills/commit-batch-feature/SKILL.md) | `/commit-batch-feature` | Split uncommitted work into atomic [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) batches, preview, then commit/push safely |
 | [`design-ux-audit`](./skills/design-ux-audit/SKILL.md) | `/design-ux-audit` | Design Standards & UX Auditor — WCAG, HIG/Material, Nielsen, Gestalt, ISO 9241 |
 | [`styling-rules`](./skills/styling-rules/SKILL.md) | auto | Class naming and styling rules — no BEM, no inline Tailwind utility classes, full class names in CSS/SCSS, zero-runtime CSS Modules setup for Next.js |
+| [`nextjs-standards`](./skills/nextjs-standards/SKILL.md) | auto | Next.js App Router standards — structure, Server vs Client Components, test placement (Vitest + RTL + Playwright); used by the agency engineer, architect and QA |
 
 ### Agency roles
 
@@ -71,11 +72,12 @@ Digital product agency lane. Roles hand off with a shared **Agency handoff** blo
 2. Each role ends by naming the next invoke — run that skill in a follow-up turn.
 3. Skip a role only when its outputs already exist (orchestrator and PM will say so).
 4. Specialists stay available: `/design-ux-audit`, `/cleanup-code-audit`, `/commit-batch-feature`.
+5. In Next.js repos, engineer, architect and QA apply `nextjs-standards` (install it alongside the agency skills).
 
 Consumers who installed this repo earlier need to **add** the new skills (update alone will not discover them):
 
 ```bash
-npx skills add levasi/webskills --skill agency-run --skill agency-creative-director --skill agency-pm --skill agency-designer --skill agency-engineer --skill agency-qa
+npx skills add levasi/webskills --skill agency-run --skill agency-creative-director --skill agency-pm --skill agency-designer --skill agency-engineer --skill agency-qa --skill nextjs-standards --skill styling-rules
 ```
 
 ## Layout

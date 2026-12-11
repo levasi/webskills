@@ -37,7 +37,8 @@ QA progress:
 2. Severity: **P0** blocks sign-off; **P1** should fix before ship; **P2** noted.
 3. Repro steps must be numbered and environment-specific (browser, route, account).
 4. If blocked (missing build, secrets, flaky env), stop and hand off to user/engineer with the blocker — do not invent pass.
-5. For deep a11y/HIG compliance, recommend `/design-ux-audit` as a follow-up specialist pass.
+5. For Next.js repos, find and run tests per `/nextjs-standards` testing.md (Vitest unit/component, Playwright E2E). Flag any P0 criterion with no test.
+6. For deep a11y/HIG compliance, recommend `/design-ux-audit` as a follow-up specialist pass.
 
 ## Deliverable
 
